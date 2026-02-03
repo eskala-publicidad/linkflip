@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POX-X - Calzado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #dc143c 0%, #1a3a7a 50%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            gap: 30px;
+        }
+
+        /* Logo */
+        .logo-container {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: fadeInDown 0.8s ease-in-out;
+        }
+
+        .logo-container img {
+            max-width: 150px;
+            height: auto;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Botones */
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+            animation: shine 0.6s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Estilos específicos para cada botón */
+        .btn-facebook {
+            background: rgba(59, 89, 152, 0.2);
+            border-color: rgba(59, 89, 152, 0.5);
+        }
+
+        .btn-facebook:hover {
+            background: rgba(59, 89, 152, 0.4);
+            box-shadow: 0 0 25px rgba(59, 89, 152, 0.4), inset 0 0 20px rgba(59, 89, 152, 0.2);
+        }
+
+        .btn-instagram {
+            background: rgba(217, 51, 140, 0.2);
+            border-color: rgba(217, 51, 140, 0.5);
+        }
+
+        .btn-instagram:hover {
+            background: rgba(217, 51, 140, 0.4);
+            box-shadow: 0 0 25px rgba(217, 51, 140, 0.4), inset 0 0 20px rgba(217, 51, 140, 0.2);
+        }
+
+        .btn-email {
+            background: rgba(220, 53, 69, 0.2);
+            border-color: rgba(220, 53, 69, 0.5);
+        }
+
+        .btn-email:hover {
+            background: rgba(220, 53, 69, 0.4);
+            box-shadow: 0 0 25px rgba(220, 53, 69, 0.4), inset 0 0 20px rgba(220, 53, 69, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: rgba(37, 211, 102, 0.2);
+            border-color: rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-whatsapp:hover {
+            background: rgba(37, 211, 102, 0.4);
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.4), inset 0 0 20px rgba(37, 211, 102, 0.2);
+        }
+
+        /* Iconos */
+        .icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover .icon {
+            transform: rotate(10deg) scale(1.2);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 450px;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 0.8s ease-in-out;
+        }
+
+        .footer p {
+            margin: 8px 0;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #ff6b6b;
+            border-bottom-color: #ff6b6b;
+        }
+
+        /* Animaciones */
+        @keyframes shine {
+            0% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+                gap: 20px;
+            }
+
+            .logo-container {
+                margin-top: 30px;
+            }
+
+            .logo-container img {
+                max-width: 120px;
+            }
+
+            .btn {
+                padding: 16px 25px;
+                font-size: 15px;
+            }
+
+            .footer {
+                margin-top: 40px;
+                font-size: 12px;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 10px;
+                gap: 15px;
+            }
+
+            .logo-container img {
+                max-width: 100px;
+            }
+
+            .btn {
+                padding: 14px 20px;
+                font-size: 14px;
+                gap: 8px;
+            }
+
+            .btn-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo-container">
+            <img src="logo.png" alt="POX-X Logo" onerror="this.style.display='none'">
+        </div>
+
+        <!-- Botones de enlaces -->
+        <div class="buttons-container">
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/profile.php?id=100066787494704" target="_blank" class="btn btn-facebook" aria-label="Síguenos en Facebook">
+                <span class="icon">f</span>
+                <span class="btn-text">Facebook</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/calzadopox_x?fbclid=IwY2xjawPvTUhleHRuA2FlbQIxMABzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEeVc-B7kmJkkBaauvZ0U-OQV8Kb7eML1im4pvbg87fMVOx5owsn2eyPojKGQo_aem_U2YzoPdP3vDFCELMJ_44Kw" target="_blank" class="btn btn-instagram" aria-label="Síguenos en Instagram">
+                <span class="icon">📷</span>
+                <span class="btn-text">Instagram</span>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:calzadopox-x@hotmail.com" class="btn btn-email" aria-label="Envíanos un correo">
+                <span class="icon">✉</span>
+                <span class="btn-text">Correo Electrónico</span>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/524761134444?text=Hola,%20mire%20tu%20pagina%20en%20redes%20sociales%20y%20me%20interesa%20obtener%20mas%20informacion,%20por%20favor" target="_blank" class="btn btn-whatsapp" aria-label="Contáctanos por WhatsApp">
+                <span class="icon">💬</span>
+                <span class="btn-text">WhatsApp</span>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>© 2026 POX-X Calzado</strong></p>
+            <p>Todos los derechos reservados</p>
+            <p>
+                <a href="#privacidad" onclick="mostrarPrivacidad(); return false;">Política de Privacidad</a> | 
+                <a href="#terminos" onclick="mostrarTerminos(); return false;">Términos de Servicio</a>
+            </p>
+            <p style="font-size: 11px; margin-top: 15px;">
+                En POX-X nos comprometemos a proteger tu privacidad. No compartimos tus datos con terceros.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Agregar animación de ripple al hacer clic
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Funciones para mostrar políticas
+        function mostrarPrivacidad() {
+            alert('POLÍTICA DE PRIVACIDAD\n\nEn POX-X Calzado nos comprometemos a:\n\n✓ Proteger tus datos personales\n✓ No compartir información con terceros sin consentimiento\n✓ Mantener segura tu información de contacto\n✓ Usar tus datos solo para comunicarnos contigo\n\nPara más información, contáctanos por email.');
+        }
+
+        function mostrarTerminos() {
+            alert('TÉRMINOS DE SERVICIO\n\n• Al usar esta página aceptas nuestros términos\n• Toda la información es confidencial\n• Nos reservamos el derecho de actualizar estos términos\n• Al contactarnos aceptas recibir respuestas a tus consultas\n\nÚltima actualización: 2026');
+        }
+
+        // Efectos de clic adicionales
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.97)';
+            });
+
+            button.addEventListener('mouseup', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
